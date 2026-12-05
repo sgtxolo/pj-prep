@@ -186,16 +186,20 @@ function highlightPage(paras, page, focusCita) {
   const marks = [];
   const near = [page - 1, page, page + 1].flatMap(p => PJ._qByPage[p] || []).filter(q => refPage(q) === page || q.p === page);
   for (const q of near) { const r = findRange(text, q.c, cache); if (r) marks.push([r, 1, q.id]); }
-  for (const u of (S.user[page] || [])) { const r = findRange(text, u, cache); if (r) marks.push([r, 2]); }
+  const ukey = new Array(N).fill(''), pst = []; { let o = 0; for (const p of paras) { pst.push(o); o += p.length + 1; } }
+  for (const u of (S.user[page] || [])) {
+    if (typeof u === 'string') { const r = findRange(text, u, cache); if (r) marks.push([r, 2]); }
+    else if (pst[u.i] != null) { const k0 = pst[u.i] + u.a, k1 = Math.min(pst[u.i] + u.b, N); for (let k = k0; k < k1; k++) ukey[k] = 'u-' + u.c + ' u-' + u.s; }
+  }
   for (const [[s, e], kind] of marks) for (let k = s; k < e; k++) mark[k] = Math.max(mark[k], kind);
   let focus = focusCita ? findRange(text, focusCita, cache) : null;
   // render
   const out = []; let buf = '', cur = null;
-  const flush = () => { if (!buf) return; const [c, mk] = cur; const cl = [c, mk === 1 ? 'hl-mark' : mk === 2 ? 'hl-user' : ''].filter(Boolean).join(' '); out.push(cl ? `<span class="${cl}">${esc(buf)}</span>` : esc(buf)); buf = ''; };
+  const flush = () => { if (!buf) return; const [c, mk, uk] = cur; const cl = [c, mk === 1 ? 'hl-mark' : mk === 2 ? 'hl-user' : '', uk].filter(Boolean).join(' '); out.push(cl ? `<span class="${cl}">${esc(buf)}</span>` : esc(buf)); buf = ''; };
   for (let k = 0; k < N; k++) {
     if (text[k] === '\n') { flush(); out.push('\n'); cur = null; continue; }
-    const key = [cls[k], mark[k]];
-    if (!cur || cur[0] !== key[0] || cur[1] !== key[1]) { flush(); cur = key; }
+    const key = [cls[k], mark[k], ukey[k]];
+    if (!cur || cur[0] !== key[0] || cur[1] !== key[1] || cur[2] !== key[2]) { flush(); cur = key; }
     buf += text[k];
   }
   flush();
@@ -205,6 +209,7 @@ function highlightPage(paras, page, focusCita) {
   return { html: out.join('').split('\n'), focusPara };
 }
 
+const UCOL = ['yellow', 'orange', 'green', 'blue', 'pink', 'lila', 'red'];
 /* ---------------- ROUTER ---------------- */
 const routes = [];
 const route = (re, fn) => routes.push([re, fn]);
@@ -309,7 +314,8 @@ route(/^\/temario\/(\d+)(?:\?q=(.+))?$/, (p, qid) => {
     <a class="t" href="#/tema/${P.t}"><b>Pág. ${p - 4} · Tema ${P.t}</b>${esc(T.nombre)}</a>
     <button class="iconbtn" id="rd" title="Narrar página">🔊</button>
     <button class="iconbtn ${S.set.hl ? 'on' : ''}" id="hlt" title="Subrayado on/off">🖍️</button>
-    <button class="iconbtn" id="mk" title="Subrayar selección">✍️</button>
+    <button class="iconbtn ${S.set.up ? 'on' : ''}" id="mk" title="Subrayar yo mismo">✍️</button>
+    <button class="iconbtn" id="prt" title="Imprimir">🖨️</button>
     <a class="iconbtn" href="${next ? '#/temario/' + next : 'javascript:void 0'}">›</a>
   </div>
   ${fq ? `<div class="card" style="border-color:var(--gold);margin-bottom:14px"><div class="small" style="color:var(--gold);font-weight:800">📍 Respuesta de la pregunta</div><div class="small">${esc(fq.q)}</div><div class="small" style="color:var(--ok);font-weight:700;margin-top:4px">✔ ${esc(fq.o[fq.a])}</div><a class="small" href="javascript:history.back()">‹ Volver al test</a></div>` : ''}
@@ -318,6 +324,14 @@ route(/^\/temario\/(\d+)(?:\?q=(.+))?$/, (p, qid) => {
     ${qs.length ? `<a class="btn block" href="#/test/go/page-${p}">⚡ Test de esta página (${qs.length})</a>` : ''}
     <button class="btn ghost block" id="pdfb">📄 Ver página original (PDF)</button>
     ${(S.user[p] || []).length ? `<button class="btn ghost block" id="clr">🧽 Borrar mis subrayados (${S.user[p].length})</button>` : ''}
+  </div>
+  <div class="upanel" id="upanel" ${S.set.up ? '' : 'hidden'}>
+    <div class="ur">${UCOL.map(c => `<button class="usw u-${c} u-bg ${S.set.uc === c ? 'sel' : ''}" data-c="${c}" title="${c}"></button>`).join('')}</div>
+    <div class="ur">
+      ${[['bg', 'Relleno'], ['ul', 'Subrayado'], ['box', 'Recuadro']].map(([k, n]) => `<button class="ust ${(S.set.us || 'bg') === k ? 'sel' : ''}" data-s="${k}">${n}</button>`).join('')}
+      <button class="ust" id="uund">↩ Deshacer</button><button class="ust" id="uera">🧽 Borrar selección</button>
+    </div>
+    <div class="uh">Selecciona texto y pulsa un color</div>
   </div>
   <div id="pdfwrap"></div>
   <div class="row"><a class="btn ghost" style="flex:1" href="${prev ? '#/temario/' + prev : '#/temario'}">‹ Anterior</a><a class="btn ghost" style="flex:1" href="${next ? '#/temario/' + next : '#/temario'}">Siguiente ›</a></div>`;
@@ -329,13 +343,50 @@ route(/^\/temario\/(\d+)(?:\?q=(.+))?$/, (p, qid) => {
     Voice.speak(P.x, () => { ps.forEach(e => e.classList.remove('speaking')); if (next) toast('Fin de la página'); },
       i => { ps.forEach(e => e.classList.remove('speaking')); ps[i] && (ps[i].classList.add('speaking'), ps[i].scrollIntoView({ behavior: 'smooth', block: 'center' })); });
   };
-  $('#mk').onclick = () => {
-    const s = String(window.getSelection() || '').trim();
-    if (s.length < 8) return toast('Selecciona primero un texto (mín. 8 letras)');
-    (S.user[p] = S.user[p] || []).push(s); save(); render();
+  $('#mk').onclick = () => { S.set.up = !S.set.up; save(); $('#upanel').hidden = !S.set.up; $('#mk').classList.toggle('on', S.set.up); };
+  $('#prt').onclick = () => go('/imprimir/' + p);
+  let pend = null;
+  const pOf = n => { while (n && !(n.nodeType === 1 && n.tagName === 'P' && n.dataset && n.dataset.i !== undefined)) n = n.parentNode; return n; };
+  const capSel = () => {
+    if (!document.getElementById('reader')) return document.removeEventListener('selectionchange', capSel);
+    const sel = window.getSelection(); if (!sel || !sel.rangeCount || sel.isCollapsed) return;
+    const rg = sel.getRangeAt(0), p1 = pOf(rg.startContainer), p2 = pOf(rg.endContainer);
+    if (!p1 || !p2 || !$('#reader').contains(p1)) return;
+    const off = (pe, node, o) => { const r = document.createRange(); r.selectNodeContents(pe); r.setEnd(node, o); return r.toString().length; };
+    const i1 = +p1.dataset.i, i2 = +p2.dataset.i, segs = [];
+    for (let i = i1; i <= i2; i++) {
+      const a = i === i1 ? off(p1, rg.startContainer, rg.startOffset) : 0;
+      const b = i === i2 ? off(p2, rg.endContainer, rg.endOffset) : P.x[i].length;
+      if (b > a) segs.push({ i, a, b });
+    }
+    if (segs.length) pend = segs;
   };
+  if (window._capSel) document.removeEventListener('selectionchange', window._capSel);
+  window._capSel = capSel; document.addEventListener('selectionchange', capSel);
+  const apply = fn => { if (!pend) return toast('Selecciona primero el texto'); fn(pend); pend = null; save(); window.getSelection().removeAllRanges(); const y = scrollY; render(); setTimeout(() => scrollTo(0, y), 30); };
+  const addU = (sg, c, s) => { const l = (S.user[p] = S.user[p] || []); sg.forEach(x => l.push({ ...x, c, s })); };
+  $$('#upanel .usw').forEach(b => b.onclick = () => { S.set.uc = b.dataset.c; apply(sg => addU(sg, S.set.uc, S.set.us || 'bg')); });
+  $$('#upanel .ust[data-s]').forEach(b => b.onclick = () => { S.set.us = b.dataset.s; save(); $$('#upanel .ust[data-s]').forEach(x => x.classList.toggle('sel', x === b)); });
+  $('#uund').onclick = () => { const l = S.user[p] || []; if (!l.length) return toast('Nada que deshacer'); l.pop(); if (!l.length) delete S.user[p]; save(); render(); };
+  $('#uera').onclick = () => apply(sg => { S.user[p] = (S.user[p] || []).filter(u => typeof u === 'string' || !sg.some(x => x.i === u.i && x.a < u.b && x.b > u.a)); if (!S.user[p].length) delete S.user[p]; });
   const c = $('#clr'); if (c) c.onclick = () => { delete S.user[p]; save(); render(); };
   $('#pdfb').onclick = () => showPdf(p);
+});
+
+route(/^\/imprimir\/(\d+)$/, p => {
+  p = +p; setNav('temario'); const P0 = PJ.PAGES[p]; if (!P0) return go('/temario');
+  const T = TEMAS()[P0.t - 1];
+  const pages = Object.keys(PJ.PAGES).map(Number).filter(n => PJ.PAGES[n].t === P0.t).sort((a, b) => a - b);
+  const body = n => `<h3 class="ph">Tema ${P0.t} · ${esc(T.nombre)} — pág. ${n - 4}</h3><div class="reader">${highlightPage(PJ.PAGES[n].x, n).html.map(h => `<p>${h}</p>`).join('')}</div>`;
+  view().innerHTML = `<div class="noprint"><h2>🖨️ Imprimir</h2>
+    <div class="row"><button class="btn block" id="pp">Imprimir esta página (${p - 4})</button><button class="btn ghost block" id="pt">Imprimir todo el tema ${P0.t} (${pages.length} págs.)</button></div>
+    <a class="small" href="#/temario/${p}">‹ Volver a la página</a></div>
+    <div id="printarea">${body(p)}</div>`;
+  $('#pp').onclick = () => window.print();
+  $('#pt').onclick = () => {
+    $('#printarea').innerHTML = pages.map((n, i) => `<div ${i ? 'style="page-break-before:always"' : ''}>${body(n)}</div>`).join('');
+    setTimeout(() => window.print(), 250);
+  };
 });
 
 /* PDF original (el alumno lo carga desde su dispositivo; se guarda solo en su navegador) */
