@@ -170,7 +170,7 @@ h1,h2,h3{margin:0 0 .5em;line-height:1.2}
 
 /* subrayado (método colores) */
 /* "lo que cae": tinte dorado suave + raya inferior; deja ver los colores de categoría */
-.hl-mark{background:none;box-shadow:inset 0 -3px 0 #f5b301;padding:1px 0}
+.hl-mark{background:rgba(253,224,71,.62);color:#1d1606;border-radius:3px;padding:0 1px}
 .hl-dest{background:rgba(251,146,60,.55);color:inherit;border-radius:3px;padding:0 2px}
 .hl-auto{background:rgba(74,222,128,.50);border-radius:3px;padding:0 2px}
 .hl-plazo{background:rgba(56,189,248,.55);border-radius:3px;padding:0 2px;font-weight:700}
@@ -184,7 +184,6 @@ html[data-theme=light] .hl-dest{background:rgba(251,146,60,.42)}
 html[data-theme=light] .hl-auto{background:rgba(74,222,128,.42)}
 html[data-theme=light] .hl-plazo{background:rgba(56,189,248,.42)}
 html[data-theme=light] .hl-acc{background:rgba(244,114,182,.36)}
-html[data-theme=light] .hl-mark{background:none;box-shadow:inset 0 -3px 0 #d99a00}
 .nohl .hl-dest,.nohl .hl-auto,.nohl .hl-plazo,.nohl .hl-acc{background:none;font-weight:inherit}
 .nohl .hl-clave{box-shadow:none;padding:0;margin:0;font-weight:inherit}
 .nohl .hl-crit{color:inherit;font-weight:inherit}
