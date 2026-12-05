@@ -1,8 +1,8 @@
 :root{
-  --bg:#050b22; --bg2:#0a1230; --panel:rgba(18,28,48,.72); --panel2:rgba(26,38,64,.85);
-  --line:rgba(120,170,255,.16); --line2:rgba(120,170,255,.32);
-  --tx:#e8eefb; --tx2:#a8b4cc; --tx3:#6f7d98;
-  --cyan:#ef2b4a; --blue:#2f5de0; --violet:#7fa0ff; --pink:#f472b6;
+  --bg:#12060a; --bg2:#1c0a10; --panel:rgba(40,14,20,.72); --panel2:rgba(54,20,28,.85);
+  --line:rgba(255,120,130,.16); --line2:rgba(255,120,130,.32);
+  --tx:#fff4f4; --tx2:#e0b8bd; --tx3:#a8747b;
+  --cyan:#ef2b4a; --blue:#c8102e; --violet:#ff9aa5; --pink:#f472b6;
   --ok:#34d399; --okbg:rgba(52,211,153,.14); --ko:#f87171; --kobg:rgba(248,113,113,.14);
   --gold:#fde68a; --lila:#b79cff; --rojo:#ff7a7a; --gris:#aab4c5;
   --r:18px; --sh:0 10px 40px rgba(0,0,0,.45);
@@ -11,15 +11,15 @@
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 html[data-theme=light]{
-  --bg:#eef3fb; --bg2:#ffffff; --panel:rgba(255,255,255,.88); --panel2:rgba(240,245,255,.95);
-  --line:rgba(40,80,160,.16); --line2:rgba(40,80,160,.34);
-  --tx:#0f1b33; --tx2:#3b4a68; --tx3:#66758f;
-  --cyan:#c8102e; --blue:#1e40af; --violet:#2f5de0; --pink:#db2777;
+  --bg:#fff3f3; --bg2:#ffffff; --panel:rgba(255,255,255,.88); --panel2:rgba(255,238,238,.95);
+  --line:rgba(160,30,50,.16); --line2:rgba(160,30,50,.34);
+  --tx:#2a0a10; --tx2:#6b2a33; --tx3:#996069;
+  --cyan:#c8102e; --blue:#9b0d25; --violet:#c8102e; --pink:#db2777;
   --ok:#059669; --okbg:rgba(5,150,105,.12); --ko:#dc2626; --kobg:rgba(220,38,38,.1);
   --gold:#fde68a; --lila:#6d28d9; --rojo:#dc2626; --gris:#475569;
-  --sh:0 10px 30px rgba(30,60,120,.15);
+  --sh:0 10px 30px rgba(120,20,40,.15);
 }
-html[data-theme=light] body::before{background:radial-gradient(900px 500px at 85% -10%,rgba(47,93,224,.14),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(127,160,255,.12),transparent 60%),var(--bg)}
+html[data-theme=light] body::before{background:radial-gradient(900px 500px at 85% -10%,rgba(200,16,46,.14),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(255,150,160,.12),transparent 60%),var(--bg)}
 html[data-theme=light] body::after{opacity:.25}
 html[data-theme=light] .top{background:rgba(238,243,251,.88)}
 html[data-theme=light] .nav{background:rgba(255,255,255,.92)}
@@ -37,11 +37,11 @@ html[data-theme=light] .btn.green{color:#fff}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);font-size:16px;line-height:1.5}
 body{min-height:100vh;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;
-  background:radial-gradient(900px 500px at 85% -10%,rgba(47,93,224,.22),transparent 60%),
-             radial-gradient(700px 500px at -10% 30%,rgba(127,160,255,.16),transparent 60%),
+  background:radial-gradient(900px 500px at 85% -10%,rgba(200,16,46,.22),transparent 60%),
+             radial-gradient(700px 500px at -10% 30%,rgba(255,150,160,.16),transparent 60%),
              radial-gradient(600px 400px at 50% 110%,rgba(239,43,74,.12),transparent 60%),var(--bg)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
-  background-image:linear-gradient(rgba(120,170,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.05) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(255,120,130,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,120,130,.05) 1px,transparent 1px);
   background-size:36px 36px;mask-image:linear-gradient(to bottom,#000,transparent 70%)}
 a{color:var(--cyan);text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -80,7 +80,7 @@ h1,h2,h3{margin:0 0 .5em;line-height:1.2}
 .muted{color:var(--tx2)} .small{font-size:13px} .tiny{font-size:11px}
 
 .hero{position:relative;overflow:hidden;padding:22px;border-radius:24px;border:1px solid var(--line2);
-  background:linear-gradient(135deg,rgba(239,43,74,.14),rgba(127,160,255,.12) 60%,rgba(47,93,224,.08))}
+  background:linear-gradient(135deg,rgba(239,43,74,.14),rgba(255,150,160,.12) 60%,rgba(200,16,46,.08))}
 .hero h1{font-family:var(--disp);font-size:26px;letter-spacing:.04em}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
   background:radial-gradient(circle,rgba(239,43,74,.35),transparent 70%);filter:blur(6px)}
@@ -108,7 +108,7 @@ h1,h2,h3{margin:0 0 .5em;line-height:1.2}
 /* tema list */
 .tema{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
 .tema .n{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:var(--disp);font-weight:800;
-  background:linear-gradient(135deg,rgba(239,43,74,.25),rgba(127,160,255,.25));border:1px solid var(--line2)}
+  background:linear-gradient(135deg,rgba(239,43,74,.25),rgba(255,150,160,.25));border:1px solid var(--line2)}
 .tema .b{flex:1;min-width:0}
 .tema .b b{display:block;font-size:15px}
 .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:6px}

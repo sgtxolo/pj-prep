@@ -1,5 +1,5 @@
 /* Service worker: funciona sin conexión tras la primera visita */
-const C = 'pjprep-v6';
+const C = 'pjprep-v7';
 const NN = Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(2, '0'));
 const CORE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'data/temario.js', 'data/esquemas.js', 'manifest.webmanifest', 'img/icon.svg',
   ...NN.map(n => `data/preguntas/t${n}.js`), ...NN.slice(2).map(n => `data/esq/t${n}.js`)];
