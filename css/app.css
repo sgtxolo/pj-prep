@@ -282,3 +282,20 @@ html[data-theme=light] .u-pink{--uc:rgba(244,114,182,.36)}
 html[data-theme=light] .u-lila{--uc:rgba(167,139,250,.45)}
 .u-yellow.u-bg{color:#1d1606!important}
 @media print{.u-bg{color:#000!important}}
+/* tema claro: fondo blanco y superficies claras (sin restos del modo noche) */
+html[data-theme=light]{--bg:#ffffff;--bg2:#ffffff;--panel:rgba(255,255,255,.96);--panel2:#fff5f6}
+html[data-theme=light] body{background:#fff}
+html[data-theme=light] .fb{background:#fff;border-color:rgba(160,30,50,.28);box-shadow:0 6px 24px rgba(120,20,40,.10)}
+html[data-theme=light] .fb .cita{color:#c8102e}
+html[data-theme=light] .fb .art{color:#6d28d9}
+html[data-theme=light] .fb .exp{color:#475569;border-left-color:rgba(71,85,105,.4)}
+html[data-theme=light] .pgbar{background:rgba(255,255,255,.96);box-shadow:0 4px 16px rgba(120,20,40,.12)}
+html[data-theme=light] .tblwrap{background:#fff}
+html[data-theme=light] .toast{background:#fff;color:#2a0a10}
+html[data-theme=light] .upanel{background:#fff}
+html[data-theme=light] .opt{background:#fff}
+html[data-theme=light] .opt.ok{background:rgba(5,150,105,.12)}
+html[data-theme=light] .opt.ko{background:rgba(220,38,38,.1)}
+html[data-theme=light] .top,html[data-theme=light] .nav{background:rgba(255,255,255,.96)}
+html[data-theme=light] .pgbar .t b{color:#2a0a10}
+html[data-theme=light] .spk{background:#fff}

@@ -19,7 +19,7 @@
 <script>
 window.PJTheme={
   get(){var t=localStorage.getItem('pj_theme');return t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')},
-  apply(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#fff3f3':'#12060a';var b=document.getElementById('themeBtn');if(b)b.textContent=t==='light'?'☀️':'🌙'},
+  apply(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#ffffff':'#12060a';var b=document.getElementById('themeBtn');if(b)b.textContent=t==='light'?'☀️':'🌙'},
   toggle(){var t=this.get()==='light'?'dark':'light';localStorage.setItem('pj_theme',t);this.apply(t)}
 };
 PJTheme.apply(PJTheme.get());
