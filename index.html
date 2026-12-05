@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PJ·PREP">
+<meta name="robots" content="noindex,nofollow">
+<title>PJ·PREP · Especialista Policía Judicial</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script>
+window.PJTheme={
+  get(){var t=localStorage.getItem('pj_theme');return t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')},
+  apply(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#eef3fb':'#060a13';var b=document.getElementById('themeBtn');if(b)b.textContent=t==='light'?'☀️':'🌙'},
+  toggle(){var t=this.get()==='light'?'dark':'light';localStorage.setItem('pj_theme',t);this.apply(t)}
+};
+PJTheme.apply(PJTheme.get());
+document.addEventListener('DOMContentLoaded',function(){PJTheme.apply(PJTheme.get())});
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/"><i>PJ</i><b>PJ·PREP</b></a>
+  <span class="sp"></span>
+  <a class="iconbtn" href="#" id="themeBtn" title="Modo día / noche" onclick="PJTheme.toggle();return false">🌙</a>
+  <a class="iconbtn" href="#/stats" title="Estadísticas">📊</a>
+  <a class="iconbtn" href="#/ajustes" title="Ajustes">⚙️</a>
+</header>
+<main id="app"><div id="view"><div class="empty">Cargando temario…</div></div></main>
+<nav class="nav"><div class="in">
+  <a href="#/" data-r="home"><span>🏠</span>Inicio</a>
+  <a href="#/temario" data-r="temario"><span>📖</span>Temario</a>
+  <a href="#/test" data-r="test"><span>⚡</span>Test</a>
+  <a href="#/esquemas" data-r="esq"><span>🧠</span>Esquemas</a>
+  <a href="#/plazos" data-r="plz"><span>⏱️</span>Plazos</a>
+</div></nav>
+<script src="data/temario.js"></script>
+<script src="data/esquemas.js"></script>
+<script src="data/esq/t03.js"></script>
+<script src="data/esq/t04.js"></script>
+<script src="data/esq/t05.js"></script>
+<script src="data/esq/t06.js"></script>
+<script src="data/esq/t07.js"></script>
+<script src="data/esq/t08.js"></script>
+<script src="data/esq/t09.js"></script>
+<script src="data/esq/t10.js"></script>
+<script src="data/esq/t11.js"></script>
+<script src="data/esq/t12.js"></script>
+<script src="data/esq/t13.js"></script>
+<script src="data/preguntas/t01.js"></script>
+<script src="data/preguntas/t02.js"></script>
+<script src="data/preguntas/t03.js"></script>
+<script src="data/preguntas/t04.js"></script>
+<script src="data/preguntas/t05.js"></script>
+<script src="data/preguntas/t06.js"></script>
+<script src="data/preguntas/t07.js"></script>
+<script src="data/preguntas/t08.js"></script>
+<script src="data/preguntas/t09.js"></script>
+<script src="data/preguntas/t10.js"></script>
+<script src="data/preguntas/t11.js"></script>
+<script src="data/preguntas/t12.js"></script>
+<script src="data/preguntas/t13.js"></script>
+<script src="js/app.js"></script>
+<script>PJ.boot();</script>
+</body>
+</html>

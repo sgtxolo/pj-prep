@@ -1,0 +1,13 @@
+{
+  "name": "PJ·PREP · Especialista Policía Judicial",
+  "short_name": "PJ·PREP",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060a13",
+  "theme_color": "#060a13",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
