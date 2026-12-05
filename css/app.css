@@ -244,14 +244,14 @@ html[data-theme=light] .hl-verb{background:rgba(167,139,250,.45)}
 .nohl .hl-yel,.nohl .hl-verb{background:none;color:inherit}
 .hl-yel,.hl-verb,.hl-dest,.hl-auto,.hl-plazo,.hl-acc{padding:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 /* subrayado del usuario: color + estilo (relleno / subrayado / recuadro) */
-.u-yellow{--uc:rgba(253,224,71,.9);--ucs:#f5c400}
-.u-orange{--uc:rgba(251,146,60,.85);--ucs:#f97316}
-.u-green{--uc:rgba(74,222,128,.8);--ucs:#16a34a}
-.u-blue{--uc:rgba(56,189,248,.8);--ucs:#0284c7}
-.u-pink{--uc:rgba(244,114,182,.8);--ucs:#db2777}
-.u-lila{--uc:rgba(167,139,250,.8);--ucs:#7c3aed}
-.u-red{--uc:rgba(239,43,74,.8);--ucs:#ef2b4a}
-.u-bg{background:var(--uc)!important;color:#1a1100!important;border-radius:3px}
+.u-yellow{--uc:rgba(253,224,71,.62);--ucs:#f5c400}
+.u-orange{--uc:rgba(251,146,60,.55);--ucs:#f97316}
+.u-green{--uc:rgba(74,222,128,.5);--ucs:#16a34a}
+.u-blue{--uc:rgba(56,189,248,.55);--ucs:#0284c7}
+.u-pink{--uc:rgba(244,114,182,.5);--ucs:#db2777}
+.u-lila{--uc:rgba(167,139,250,.5);--ucs:#7c3aed}
+.u-red{--uc:rgba(239,43,74,.55);--ucs:#ef2b4a}
+.u-bg{background:var(--uc)!important;color:inherit!important;border-radius:3px}
 .u-ul{background:none!important;text-decoration:underline;text-decoration-color:var(--ucs);text-decoration-thickness:3px;text-underline-offset:3px;box-shadow:none!important}
 .u-box{background:none!important;box-shadow:inset 0 0 0 2px var(--ucs)!important;border-radius:3px;padding:0 2px}
 .upanel{position:fixed;left:8px;right:8px;bottom:calc(72px + var(--safe-b));z-index:60;background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:10px;box-shadow:var(--sh);max-width:520px;margin:0 auto}
@@ -275,3 +275,10 @@ html[data-theme=light] .hl-verb{background:rgba(167,139,250,.45)}
   .hl-yel,.hl-mark{color:#000!important}
   .ph{color:#000}
 }
+html[data-theme=light] .u-orange{--uc:rgba(251,146,60,.42)}
+html[data-theme=light] .u-green{--uc:rgba(74,222,128,.42)}
+html[data-theme=light] .u-blue{--uc:rgba(56,189,248,.42)}
+html[data-theme=light] .u-pink{--uc:rgba(244,114,182,.36)}
+html[data-theme=light] .u-lila{--uc:rgba(167,139,250,.45)}
+.u-yellow.u-bg{color:#1d1606!important}
+@media print{.u-bg{color:#000!important}}
