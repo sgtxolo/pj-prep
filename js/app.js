@@ -173,6 +173,14 @@ function highlightPage(paras, page, focusCita) {
     else continue;
     for (let k = s; k < e; k++) cls[k] = c;
   }
+  // unir palabras contiguas del mismo color (rellenar los espacios entre ellas)
+  for (let k = 1; k < N; k++) {
+    if (cls[k] || !/[  ]/.test(text[k])) continue;
+    let j = k; while (j < N && !cls[j] && /[  ]/.test(text[j])) j++;
+    const c = cls[k - 1];
+    if (c && c === cls[j] && c !== 'hl-clave') for (let t = k; t < j; t++) cls[t] = c;
+    k = j;
+  }
   const cache = normMap(text);
   // lo que cae: citas de las preguntas de esta página (amarillo)
   const marks = [];

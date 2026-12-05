@@ -242,3 +242,4 @@ html[data-theme=light] .hl-verb{background:rgba(167,139,250,.45)}
 [class="hl-mark"]{background:none;color:inherit;border-radius:0}
 .hl-mark.hl-yel{color:#1d1606}
 .nohl .hl-yel,.nohl .hl-verb{background:none;color:inherit}
+.hl-yel,.hl-verb,.hl-dest,.hl-auto,.hl-plazo,.hl-acc{padding:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
