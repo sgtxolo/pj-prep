@@ -158,6 +158,21 @@ function highlightPage(paras, page, focusCita) {
       if (free) for (let k = s; k < e; k++) cls[k] = c;
     }
   }
+  // capa densa por palabra: verbos (lila), sustantivos abstractos (naranja), resto de palabras con contenido (amarillo)
+  const STOP = new Set('para como pero sino sobre entre hasta desde donde cuando mientras aunque porque cuyo cuya cuyos cuyas esta este estos estas esos esas aquel aquella otro otra otros otras cada todo toda todos todas tras ante bajo según segun cual cuales quien quienes tales tales misma mismo mismos mismas deberá deberán podrá podrán será serán tiene tienen están estan haya hayan sean fuese puede pueden debe deben conforme previsto prevista previstos previstas'.split(' '));
+  const reW = /[A-Za-záéíóúüñÁÉÍÓÚÜÑ]{4,}/g; let wm;
+  while ((wm = reW.exec(text))) {
+    const s = wm.index, e = s + wm[0].length, w = wm[0], lw = w.toLowerCase();
+    let free = true; for (let k = s; k < e; k++) if (cls[k]) { free = false; break; }
+    if (!free) continue;
+    if (STOP.has(lw)) continue;
+    let c;
+    if (/(?:ará|arán|erá|erán|irá|irán|aría|arían|ería|erían|ando|iendo|ase|asen|an|en)$/.test(lw) && lw.length >= 6 && !/(?:ción|sión|miento|dad|ncia|ancia)$/.test(lw)) c = 'hl-verb';
+    else if (/(?:ción|ciones|sión|siones|miento|mientos|dad|dades|ncia|ncias|ismo)$/.test(lw)) c = 'hl-dest';
+    else if (lw.length >= 5) c = 'hl-yel';
+    else continue;
+    for (let k = s; k < e; k++) cls[k] = c;
+  }
   const cache = normMap(text);
   // lo que cae: citas de las preguntas de esta página (amarillo)
   const marks = [];
