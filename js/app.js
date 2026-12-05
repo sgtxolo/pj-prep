@@ -574,8 +574,8 @@ route(/^\/stats$/, () => {
   const worst = PJ.Q.filter(q => S.q[q.id] && S.q[q.id].ko).sort((a, b) => (S.q[b.id].ko - S.q[b.id].ok) - (S.q[a.id].ko - S.q[a.id].ok)).slice(0, 10);
   view().innerHTML = `<h2 class="disp">Estadísticas</h2>
   <div class="card"><div class="row" style="justify-content:space-around">
-    <div style="text-align:center">${donut(g.pct, '#22d3ee')}<div class="small muted">Acierto</div></div>
-    <div style="text-align:center">${donut(g.cov, '#a78bfa')}<div class="small muted">Banco visto</div></div>
+    <div style="text-align:center">${donut(g.pct, '#ef2b4a')}<div class="small muted">Acierto</div></div>
+    <div style="text-align:center">${donut(g.cov, '#7fa0ff')}<div class="small muted">Banco visto</div></div>
     <div style="text-align:center">${donut(g.total ? Math.round(g.master * 100 / g.total) : 0, '#34d399')}<div class="small muted">Dominado</div></div></div>
     <div class="grid g4" style="margin-top:12px"><div class="kpi g"><b>${g.ok}</b><small>Aciertos</small></div><div class="kpi r"><b>${g.ko}</b><small>Fallos</small></div><div class="kpi"><b>${S.ses.length}</b><small>Test hechos</small></div><div class="kpi r"><b>${g.fail}</b><small>Falladas pendientes</small></div></div></div>
   <div class="sec">Actividad 14 días</div>
