@@ -230,7 +230,7 @@ route(/^\/$/, () => {
   const fails = PJ.Q.filter(q => status(q.id) === 'fail').length;
   const d = today(); const td = S.days[d] || { n: 0, ok: 0 };
   let streak = 0; for (let i = 0; i < 400; i++) { const k = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); if (S.days[k]) streak++; else if (i > 0) break; }
-  const last = S.last ? `<a class="btn ghost block" href="#/temario/${S.last}">📖 Seguir leyendo · pág. ${S.last - 4}</a>` : '';
+  const last = (S.run ? `<a class="btn block" style="margin-bottom:10px" href="#/quiz">▶ Reanudar test · ${esc(S.run.opt.title || '')} (${S.run.i + 1}/${S.run.qs.length})</a>` : '') + (S.last ? `<a class="btn ghost block" href="#/temario/${S.last}">📖 Seguir leyendo · pág. ${S.last - 4}</a>` : '');
   view().innerHTML = `
   <div class="hero"><div class="tiny disp muted" style="letter-spacing:.3em">CURSO ESPECIALISTA · POLICÍA JUDICIAL</div>
     <h1>Modo aprobado <span style="color:var(--cyan)">ON</span></h1>
@@ -318,7 +318,8 @@ route(/^\/temario\/(\d+)(?:\?q=(.+))?$/, (p, qid) => {
     <button class="iconbtn" id="prt" title="Imprimir">🖨️</button>
     <a class="iconbtn" href="${next ? '#/temario/' + next : 'javascript:void 0'}">›</a>
   </div>
-  ${fq ? `<div class="card" style="border-color:var(--gold);margin-bottom:14px"><div class="small" style="color:var(--gold);font-weight:800">📍 Respuesta de la pregunta</div><div class="small">${esc(fq.q)}</div><div class="small" style="color:var(--ok);font-weight:700;margin-top:4px">✔ ${esc(fq.o[fq.a])}</div><a class="small" href="javascript:history.back()">‹ Volver al test</a></div>` : ''}
+  ${fq ? `<div class="card" style="border-color:var(--gold);margin-bottom:14px"><div class="small" style="color:var(--gold);font-weight:800">📍 Respuesta de la pregunta</div><div class="small">${esc(fq.q)}</div><div class="small" style="color:var(--ok);font-weight:700;margin-top:4px">✔ ${esc(fq.o[fq.a])}</div></div>` : ''}
+  ${S.run ? `<a class="btn block backq" href="#/quiz">↩ Volver al test · pregunta ${S.run.i + 1}/${S.run.qs.length}</a>` : ''}
   <div class="reader ${S.set.hl ? '' : 'nohl'}" id="reader">${html.map((h, i) => `<p data-i="${i}" class="${isHead(P.x[i]) ? 'h' : ''}">${h}</p>`).join('')}</div>
   <div class="row" style="margin:18px 0">
     ${qs.length ? `<a class="btn block" href="#/test/go/page-${p}">⚡ Test de esta página (${qs.length})</a>` : ''}
@@ -539,7 +540,20 @@ const Quiz = {
     clearInterval(this.tick);
     this.tick = setInterval(() => { if (!this.paused) { this.secs++; const e = $('#tmr'); if (e) e.textContent = fmtT(this.secs); } }, 1000);
     location.hash !== '#/quiz' ? (history.replaceState(null, '', '#/quiz'), this.render()) : this.render();
+    this.persist();
     setNav('test');
+  },
+  persist() { // guarda el test en curso para reanudarlo al volver a la app
+    if (!this.qs) return;
+    S.run = { i: this.i, secs: this.secs, opt: { mode: this.opt.mode, title: this.opt.title, virtual: this.opt.virtual }, qs: this.qs.map(x => ({ id: x.q.id, q: x.q.virtual ? x.q : undefined, idx: x.idx, ans: x.ans })) };
+    save();
+  },
+  resume() {
+    const r = S.run; if (!r) return false;
+    const qs = r.qs.map(x => ({ q: x.q || qById(x.id), idx: x.idx, ans: x.ans }));
+    if (!qs.length || qs.some(x => !x.q)) { delete S.run; save(); return false; }
+    this.qs = qs; this.i = Math.min(r.i, qs.length - 1); this.opt = r.opt; this.secs = r.secs || 0; this.paused = false;
+    return true;
   },
   cur() { return this.qs[this.i]; },
   render() {
@@ -592,6 +606,7 @@ const Quiz = {
     if (it.ans !== null && !exam) return;
     it.ans = i; const ok = i === it.idx.indexOf(it.q.a);
     if (!exam && !it.q.virtual) record(it.q, ok);
+    this.persist();
     if (exam) { this.render(); if (i === -1) this.move(1); return; }
     if (navigator.vibrate) navigator.vibrate(ok ? 15 : [40, 40, 40]);
     Voice.stop(); this.render();
@@ -603,7 +618,7 @@ const Quiz = {
     const ni = this.i + d;
     if (ni < 0) return;
     if (ni >= this.qs.length) return this.finish();
-    this.i = ni; this.render(); window.scrollTo(0, 0);
+    this.i = ni; this.persist(); this.render(); window.scrollTo(0, 0);
   },
   say() { const it = this.cur(); Voice.speak(speakQ(it.q, it.idx.map(i => it.q.o[i]))); },
   sayFb() { const it = this.cur(); const ok = it.ans === it.idx.indexOf(it.q.a); const cp = it.idx.indexOf(it.q.a);
@@ -614,6 +629,7 @@ const Quiz = {
   exit() { if (this.qs.some(x => x.ans !== null) && !confirm('¿Salir del test? Se guardarán las respuestas dadas.')) return; this.finish(true); },
   finish(early) {
     clearInterval(this.tick); Voice.stop();
+    delete S.run; save();
     const exam = this.opt.mode === 'exam';
     const done = this.qs.filter(x => x.ans !== null);
     let ok = 0, ko = 0, bl = 0;
@@ -635,7 +651,7 @@ const Quiz = {
   }
 };
 window.Quiz = Quiz;
-route(/^\/quiz$/, () => { if (Quiz.qs) { Quiz.render(); Quiz.tick = setInterval(() => { if (!Quiz.paused) { Quiz.secs++; const e = $('#tmr'); if (e) e.textContent = fmtT(Quiz.secs); } }, 1000); } else go('/test'); });
+route(/^\/quiz$/, () => { if (!Quiz.qs && S.run) Quiz.resume(); if (Quiz.qs) { setNav('test'); Quiz.render(); Quiz.tick = setInterval(() => { if (!Quiz.paused) { Quiz.secs++; const e = $('#tmr'); if (e) e.textContent = fmtT(Quiz.secs); } }, 1000); } else go('/test'); });
 route(/^\/resultado$/, () => go('/test'));
 
 /* ---------------- STATS ---------------- */
@@ -695,6 +711,7 @@ function boot() {
   (PJ.QD || []).forEach(([t, byPage]) => PJ.addQ(t, byPage));
   PJ._qmap = {}; PJ._qByPage = {};
   for (const q of PJ.Q) { PJ._qmap[q.id] = q; (PJ._qByPage[q.p] = PJ._qByPage[q.p] || []).push(q); }
+  if (S.run && (!location.hash || location.hash === '#' || location.hash === '#/')) history.replaceState(null, '', '#/quiz');
   render();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
 }

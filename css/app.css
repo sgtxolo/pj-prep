@@ -299,3 +299,4 @@ html[data-theme=light] .opt.ko{background:rgba(220,38,38,.1)}
 html[data-theme=light] .top,html[data-theme=light] .nav{background:rgba(255,255,255,.96)}
 html[data-theme=light] .pgbar .t b{color:#2a0a10}
 html[data-theme=light] .spk{background:#fff}
+.backq{position:sticky;top:122px;z-index:9;margin:0 0 14px;box-shadow:0 8px 24px rgba(200,16,46,.35)}
